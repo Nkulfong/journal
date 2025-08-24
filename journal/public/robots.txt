@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Allow: /editions/
+Disallow: /admin/
+Sitemap: https://nkulfong.crea-itvity.com/sitemap.xml

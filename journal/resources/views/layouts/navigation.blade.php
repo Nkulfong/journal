@@ -1,0 +1,86 @@
+<nav x-data="{ open: false }" class="bg-white border-b border-gray-100">
+    <!-- Primary Navigation Menu -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16">
+            <!-- Navigation Links -->
+            <div class="flex">
+                <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
+                    <!-- Public links -->
+                    <x-nav-link :href="route('homepage')" :active="request()->routeIs('homepage')">
+                        {{ __('Accueil') }}
+                    </x-nav-link>
+
+                    <x-nav-link :href="route('editions.index')" :active="request()->routeIs('editions.index')">
+                        {{ __('Journaux') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('about')" :active="request()->routeIs('about')">
+                        {{ __('À Propos') }}
+                    </x-nav-link>
+                </div>
+            </div>
+
+            <!-- Login/Register buttons (for guests) -->
+            <div class="hidden sm:flex sm:items-center sm:ml-6">
+                @guest
+                    <a href="{{ route('login') }}" class="text-gray-600 hover:text-gray-900">Connexion</a>
+                    <a href="{{ route('register') }}" class="ml-4 text-gray-600 hover:text-gray-900">Inscription</a>
+                @endguest
+            </div>
+
+            <!-- Links for logged-in users -->
+            @auth
+                <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
+                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+                        {{ __('Tableau de bord') }}
+                    </x-nav-link>
+
+                    <!-- The "Administration" link now uses the isAdmin() method -->
+                    @if (Auth::user()->isAdmin())
+                        <x-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.dashboard')">
+                            {{ __('Administration') }}
+                        </x-nav-link>
+                    @endif
+                </div>
+            @endauth
+
+            <!-- Settings Dropdown (user profile, logout) -->
+            @auth
+                <div class="hidden sm:flex sm:items-center sm:ml-6">
+                    <x-dropdown align="right" width="48">
+                        <x-slot name="trigger">
+                            <button class="flex items-center text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300 focus:outline-none focus:text-gray-700 focus:border-gray-300 transition duration-150 ease-in-out">
+                                <div>{{ Auth::user()->name }}</div>
+                                <div class="ml-1">
+                                    <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                            </button>
+                        </x-slot>
+
+                        <x-slot name="content">
+                            <!-- Profile -->
+                            <x-dropdown-link :href="route('profile.edit')">
+                                {{ __('Profil') }}
+                            </x-dropdown-link>
+
+                            <!-- Logout -->
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <x-dropdown-link :href="route('logout')"
+                                                 onclick="event.preventDefault(); this.closest('form').submit();">
+                                    {{ __('Déconnexion') }}
+                                </x-dropdown-link>
+                            </form>
+                        </x-slot>
+                    </x-dropdown>
+                </div>
+            @endauth
+
+            <!-- Hamburger (mobile) menu -->
+            <div class="-mr-2 flex items-center sm:hidden">
+                {{-- Contenu du menu hamburger --}}
+            </div>
+        </div>
+    </div>
+</nav>
